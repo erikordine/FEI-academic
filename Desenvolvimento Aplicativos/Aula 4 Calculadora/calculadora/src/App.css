@@ -1,0 +1,85 @@
+/* ===== Reset e base ===== */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f6f7fb; }
+h1 { text-align: center; margin: 24px 0 12px; font-weight: 600; }
+
+/* ===== Grade da calculadora ===== */
+.calculadora {
+  width: min(360px, 92vw);
+  margin: 12px auto 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto repeat(5, 64px);
+  gap: 10px;
+  
+  /* Muda a ordem dos elementos */
+  grid-template-areas:
+    "display display display display"
+    "ac      divide   multiply  subtract"
+    "seven   eight    nine      add"
+    "four    five     six       add"
+    "one     two      three     equals"
+    "dot     zero     zero      equals";
+}
+
+/* ===== Display ===== */
+.display {
+  grid-area: display;
+  background: #111;
+  color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 90px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.expressao { font-size: 14px; opacity: .8; line-height: 1.2; word-break: break-all; }
+.resultado { font-size: 32px; font-weight: 700; line-height: 1.2; word-break: break-all; }
+
+/* ===== Botões ===== */
+button {
+  border: none;
+  border-radius: 10px;
+  background: #f0f0f3;
+  color: #222;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #ddd;
+}
+button:hover { filter: brightness(.96); }
+button:active { transform: translateY(1px); box-shadow: 0 1px 0 #ccc; }
+
+/* ===== Tipos de botão ===== */
+.acao     { background: #dfe7ff; }      /* AC */
+.operacao { background: #ffd86b; }      /* + - * / */
+.igual    { background: #5ac99d; color: #0e3b2b; } /* = */
+
+/* ===== Áreas do grid ===== */
+.area-ac        { grid-area: ac; }
+.area-divide    { grid-area: divide; }
+.area-multiply  { grid-area: multiply; }
+.area-subtract  { grid-area: subtract; }
+.area-add       { grid-area: add; }
+.area-equals    { grid-area: equals; }
+.area-dot       { grid-area: dot; }
+
+.area-seven     { grid-area: seven; }
+.area-eight     { grid-area: eight; }
+.area-nine      { grid-area: nine; }
+.area-four      { grid-area: four; }
+.area-five      { grid-area: five; }
+.area-six       { grid-area: six; }
+.area-one       { grid-area: one; }
+.area-two       { grid-area: two; }
+.area-three     { grid-area: three; }
+.area-zero      { grid-area: zero; }
+
+/* ===== Responsivo ===== */
+@media (max-width: 360px) {
+  .resultado { font-size: 28px; }
+  button { font-size: 16px; }
+}
